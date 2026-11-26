@@ -22,7 +22,16 @@
 
 # misc
 .DS_Store
+
+# private keys, certificates & secrets
 *.pem
+*.pan
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+codeauditor-ai.*
 
 # debug
 npm-debug.log*
