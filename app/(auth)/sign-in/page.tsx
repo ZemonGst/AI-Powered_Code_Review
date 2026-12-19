@@ -5,7 +5,7 @@ import { GithubSignInForm } from "@/features/auth/components/github-sign-in-form
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Sign In - AI Code Reviewer",
+  title: "Sign In - CodeAuditor-AI",
   description: "Sign in with GitHub to review and manage your code.",
 };
 
@@ -22,7 +22,7 @@ const SignInPage = async ({ searchParams }: SignInPageProps) => {
       <div className="flex items-center justify-center">
         <Image
           src="/logo2.svg"
-          alt="AI Code Reviewer"
+          alt="CodeAuditor-AI"
           width={80}
           height={80}
           priority
