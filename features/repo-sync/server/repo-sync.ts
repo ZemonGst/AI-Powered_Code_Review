@@ -70,7 +70,12 @@ function isIndexableFile(entry: TreeEntry) {
       for (let start = 0; start < lines.length; start += MAX_CHUNK_LINES) {
         const part = start / MAX_CHUNK_LINES;
         const text = lines.slice(start, start + MAX_CHUNK_LINES).join("\n");
-  
+
+        // Pinecone rejects documents whose embed field is empty/whitespace-only
+        if (text.trim().length === 0) {
+          continue;
+        }
+
         chunks.push({
           id: buildChunkId(file.filePath, part),
           filePath: file.filePath,
@@ -120,9 +125,10 @@ export async function deleteRepoNamespace(namespace: string) {
 
 export async function saveRepoChunks(namespace: string, chunks: CodeChunk[]) {
     const index = getPineconeIndex();
+    const validChunks = chunks.filter((chunk) => chunk.text.trim().length > 0);
   
-    for (let start = 0; start < chunks.length; start += UPSERT_BATCH_SIZE) {
-      const batch = chunks.slice(start, start + UPSERT_BATCH_SIZE);
+    for (let start = 0; start < validChunks.length; start += UPSERT_BATCH_SIZE) {
+      const batch = validChunks.slice(start, start + UPSERT_BATCH_SIZE);
   
       const documents = batch.map((chunk) => ({
         _id: chunk.id,
