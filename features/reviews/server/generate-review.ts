@@ -1,7 +1,8 @@
 import { generateText } from "ai";
 import { openrouter } from "@/features/ai"
 
-const REVIEW_MODEL = "openrouter/free"
+const REVIEW_MODEL = "openrouter/free";
+const MAX_REVIEW_ATTEMPTS = 3;
 
 const SYSTEM_PROMPT = `You are an expert code reviewer with deep knowledge of software engineering best practices, security, and performance optimization.
 
@@ -71,16 +72,35 @@ export async function generateReview(input: ReviewInput) {
     const context = input.contextSnippets.join("\n\n---\n\n");
     const repoContextSection = buildRepoContextSection(input.repoContextSnippets);
 
-    const { text } = await generateText({
-        model: openrouter(REVIEW_MODEL),
-        system: SYSTEM_PROMPT,
-        prompt: `Repository: ${input.repoFullName}
+    const prompt = `Repository: ${input.repoFullName}
   Pull request title: ${input.title}
   
   Code changes:
   
-  ${context}${repoContextSection}`,
-    });
+  ${context}${repoContextSection}`;
 
-    return text;
+    // Free router models occasionally return an empty completion (for example,
+    // reasoning-only output). Retry so we never try to post a blank GitHub comment.
+    for (let attempt = 1; attempt <= MAX_REVIEW_ATTEMPTS; attempt++) {
+        const { text, finishReason, response } = await generateText({
+            model: openrouter(REVIEW_MODEL),
+            system: SYSTEM_PROMPT,
+            prompt,
+        });
+
+        const review = text.trim();
+        if (review.length > 0) {
+            return review;
+        }
+
+        console.warn("generateReview received an empty response", {
+            attempt,
+            finishReason,
+            modelId: response?.modelId,
+        });
+    }
+
+    throw new Error(
+        `AI review generation returned an empty response after ${MAX_REVIEW_ATTEMPTS} attempts`
+    );
 }
