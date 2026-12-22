@@ -124,13 +124,13 @@ export async function saveRepoChunks(namespace: string, chunks: CodeChunk[]) {
     for (let start = 0; start < chunks.length; start += UPSERT_BATCH_SIZE) {
       const batch = chunks.slice(start, start + UPSERT_BATCH_SIZE);
   
-      const records = batch.map((chunk) => ({
-        id: chunk.id,
-        text: chunk.text,
+      const documents = batch.map((chunk) => ({
+        _id: chunk.id,
+        chunk_text: chunk.text,
         filePath: chunk.filePath,
       }));
   
-      await index.namespace(namespace).upsertRecords({ records });
+      await index.namespace(namespace).documents.upsert({ documents });
     }
   }
 
