@@ -1,8 +1,17 @@
-import { PrFile } from "../types/review";
 import { getGithubApp } from "@/features/github/utils/github-app";
-
+import { PrFile } from "../types/review";
 
 const FILES_PER_PAGE = 100;
+
+/** Formats PR file patches into a markdown diff section for the review prompt. */
+export function formatPrFilesForReview(files: PrFile[]): string {
+    return files
+        .map(
+            (file) =>
+                `### ${file.filePath}\n\`\`\`diff\n${file.patch}\n\`\`\``
+        )
+        .join("\n\n");
+}
 
 export async function getPullRequestFiles(
     installationId: number,

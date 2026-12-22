@@ -1,4 +1,5 @@
 import { savePullRequest } from "@/features/reviews/server/save-pull-request";
+import { inngest } from "@/features/inngest/client";
 import { getGithubApp } from "../utils/github-app";
 
 
@@ -55,10 +56,10 @@ export async  function handelGithubWebhook(request:Request){
 
   const pullRequest = await savePullRequest(event);
 
-
-  // todo: add github's instll id
-
-  //todo: triggerReviewjob
+  await inngest.send({
+    name: "github/pr.received",
+    data: { pullRequestId: pullRequest.id },
+  });
 
   return Response.json({ received: true })
 } 
