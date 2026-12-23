@@ -82,7 +82,7 @@ export async function generateReview(input: ReviewInput) {
     // Free router models occasionally return an empty completion (for example,
     // reasoning-only output). Retry so we never try to post a blank GitHub comment.
     for (let attempt = 1; attempt <= MAX_REVIEW_ATTEMPTS; attempt++) {
-        const { text, finishReason, response } = await generateText({
+        const { text, finishReason } = await generateText({
             model: openrouter(REVIEW_MODEL),
             system: SYSTEM_PROMPT,
             prompt,
@@ -96,7 +96,6 @@ export async function generateReview(input: ReviewInput) {
         console.warn("generateReview received an empty response", {
             attempt,
             finishReason,
-            modelId: response?.modelId,
         });
     }
 

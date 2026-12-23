@@ -125,10 +125,9 @@ export async function deleteRepoNamespace(namespace: string) {
 
 export async function saveRepoChunks(namespace: string, chunks: CodeChunk[]) {
     const index = getPineconeIndex();
-    const validChunks = chunks.filter((chunk) => chunk.text.trim().length > 0);
   
-    for (let start = 0; start < validChunks.length; start += UPSERT_BATCH_SIZE) {
-      const batch = validChunks.slice(start, start + UPSERT_BATCH_SIZE);
+    for (let start = 0; start < chunks.length; start += UPSERT_BATCH_SIZE) {
+      const batch = chunks.slice(start, start + UPSERT_BATCH_SIZE);
   
       const documents = batch.map((chunk) => ({
         _id: chunk.id,

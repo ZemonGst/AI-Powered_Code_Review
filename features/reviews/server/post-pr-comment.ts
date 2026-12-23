@@ -6,12 +6,6 @@ export async function postPrComment(
     prNumber: number,
     body: string
 ) {
-    const commentBody = body.trim();
-
-    if (!commentBody) {
-        throw new Error("Cannot post a blank PR review comment");
-    }
-
     const app = getGithubApp();
     const octokit = await app.getInstallationOctokit(installationId);
     const [owner, repo] = repoFullName.split("/");
@@ -20,6 +14,6 @@ export async function postPrComment(
         owner,
         repo,
         issue_number: prNumber,
-        body: commentBody,
+        body,
     });
 }
