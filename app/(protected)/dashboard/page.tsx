@@ -9,6 +9,7 @@ import {
     GitBranch,
     GitPullRequest,
     GithubLogo,
+    WarningCircle,
 } from "@phosphor-icons/react/ssr";
 
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,9 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
     title: "Overview · Dashboard",
 };
+
+// Max items shown in the combined review+sync activity feed.
+const RECENT_ACTIVITY_DISPLAY_LIMIT = 8;
 
 type ActivityItem = {
     id: string;
@@ -99,12 +103,46 @@ function buildActivityItems(
                 new Date(b.timestamp).getTime() -
                 new Date(a.timestamp).getTime()
         )
-        .slice(0, 8);
+        .slice(0, RECENT_ACTIVITY_DISPLAY_LIMIT);
 }
 
 export default async function DashboardPage() {
     const session = await requireAuth();
-    const overview = await getOverview(session.user.id);
+
+    let overview: Awaited<ReturnType<typeof getOverview>>;
+    try {
+        overview = await getOverview(session.user.id);
+    } catch (error) {
+        console.error("Failed to load dashboard overview:", error);
+
+        return (
+            <>
+                <DashboardHeader
+                    title="Overview"
+                    description="Monitor your GitHub App connection, indexed repositories, and recent AI review activity."
+                />
+                <div className="flex flex-1 flex-col gap-6 p-6">
+                    <Card className="max-w-2xl border-red-500/30">
+                        <CardHeader>
+                            <div className="flex items-center gap-3">
+                                <span className="flex size-10 items-center justify-center rounded-none border border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400">
+                                    <WarningCircle className="size-5" />
+                                </span>
+                                <div>
+                                    <CardTitle>Could not load overview</CardTitle>
+                                    <CardDescription>
+                                        Something went wrong while loading your
+                                        dashboard data. Please refresh the page.
+                                    </CardDescription>
+                                </div>
+                            </div>
+                        </CardHeader>
+                    </Card>
+                </div>
+            </>
+        );
+    }
+
     const { installation, repoSummary, recentReviews, recentSyncs } = overview;
     const activityItems = buildActivityItems(recentReviews, recentSyncs);
 

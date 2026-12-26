@@ -41,12 +41,10 @@ export async function getOverview(userId: string): Promise<OverviewData> {
     const installationId = await getUserInstallationId(userId);
 
     if (installationId === null) {
+        // Keep the already-resolved installation status; if the installation row
+        // is missing during a race, return an empty but consistent overview.
         return {
-            installation: {
-                connected: false,
-                accountLogin: null,
-                installedAt: null,
-            },
+            installation,
             repoSummary: { ...EMPTY_REPO_SUMMARY },
             recentReviews: [],
             recentSyncs: [],
