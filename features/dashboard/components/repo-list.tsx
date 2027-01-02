@@ -137,6 +137,7 @@ export function RepoList() {
       return (
         <div className="flex flex-1 flex-col gap-4 p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
             <Tabs
               value={filter}
               onValueChange={(value) => setFilter(value as Filter)}
@@ -155,7 +156,7 @@ export function RepoList() {
             />
           </div>
     
-          <div className="rounded-none border border-border">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -172,7 +173,7 @@ export function RepoList() {
             </Table>
           </div>
     
-          <div ref={loadMoreRef} className="py-2 text-center text-sm text-muted-foreground">
+          <div ref={loadMoreRef} className="py-2 text-center type-caption text-muted-foreground">
             {footer}
           </div>
         </div>
@@ -189,7 +190,7 @@ function RepoRow({ repo }: { repo: DashboardRepo }) {
         <TableCell>
           <div className="flex flex-col">
             <span className="font-medium">{repo.name}</span>
-            <span className="text-xs text-muted-foreground">{repo.fullName}</span>
+            <span className="type-caption text-muted-foreground">{repo.fullName}</span>
           </div>
         </TableCell>
         <TableCell>
@@ -205,7 +206,7 @@ function RepoRow({ repo }: { repo: DashboardRepo }) {
         <TableCell className="text-muted-foreground">{repo.defaultBranch}</TableCell>
         <TableCell>{repo.language ?? "—"}</TableCell>
         <TableCell className="text-right">
-          <span className="inline-flex items-center justify-end gap-1 text-muted-foreground">
+          <span className="inline-flex items-center justify-end gap-2 text-muted-foreground">
             <StarIcon className="size-3 text-amber-500" />
             {repo.stars}
           </span>

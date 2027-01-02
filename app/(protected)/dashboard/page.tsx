@@ -30,7 +30,7 @@ import {
 import { requireAuth } from "@/features/auth/actions";
 import { DashboardHeader } from "@/features/dashboard/components/dashboard-header";
 import { DASHBOARD_ROUTES } from "@/features/dashboard/lib/routes";
-import { statusBadge, statusButtonClass } from "@/features/dashboard/lib/status-style";
+import { statusBadge } from "@/features/dashboard/lib/status-style";
 import { getPullRequestStatusMeta } from "@/features/pull-requests/lib/status";
 import { getSyncStatusMeta } from "@/features/overview/lib/status";
 import { getOverview } from "@/features/overview/server/get-overview";
@@ -137,10 +137,10 @@ export default async function DashboardPage() {
                     >
                         <CardHeader>
                             <div className="flex items-start justify-between gap-4">
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-4">
                                     <span
                                         className={cn(
-                                            "flex size-10 items-center justify-center rounded-none border",
+                                            "flex size-12 items-center justify-center rounded-xl border",
                                             installation.connected
                                                 ? "border-green-500/40 bg-green-500/10 text-green-700 dark:text-green-400"
                                                 : "border-border bg-muted text-muted-foreground"
@@ -168,7 +168,7 @@ export default async function DashboardPage() {
                                 </span>
                             </div>
                         </CardHeader>
-                        <CardContent className="text-sm text-muted-foreground">
+                        <CardContent className="type-caption text-muted-foreground">
                             {installation.connected ? (
                                 <p>
                                     Installed for{" "}
@@ -204,11 +204,6 @@ export default async function DashboardPage() {
                                         ? "outline"
                                         : "default"
                                 }
-                                className={
-                                    installation.connected
-                                        ? undefined
-                                        : statusButtonClass.success
-                                }
                             >
                                 <Link href={DASHBOARD_ROUTES.github}>
                                     {installation.connected
@@ -222,8 +217,8 @@ export default async function DashboardPage() {
 
                     <Card>
                         <CardHeader>
-                            <div className="flex items-center gap-3">
-                                <span className="flex size-10 items-center justify-center rounded-none border border-border bg-muted text-muted-foreground">
+                            <div className="flex items-center gap-4">
+                                <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
                                     <GitBranch className="size-5" />
                                 </span>
                                 <div>
@@ -234,12 +229,12 @@ export default async function DashboardPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-3">
+                        <CardContent className="space-y-4">
                             <div>
-                                <p className="text-3xl font-semibold">
+                                <p className="type-h2">
                                     {repoSummary.total}
                                 </p>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="type-caption text-muted-foreground">
                                     total repositories
                                 </p>
                             </div>
@@ -266,8 +261,8 @@ export default async function DashboardPage() {
 
                     <Card>
                         <CardHeader>
-                            <div className="flex items-center gap-3">
-                                <span className="flex size-10 items-center justify-center rounded-none border border-border bg-muted text-muted-foreground">
+                            <div className="flex items-center gap-4">
+                                <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
                                     <Code className="size-5" />
                                 </span>
                                 <div>
@@ -278,16 +273,16 @@ export default async function DashboardPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-3">
+                        <CardContent className="space-y-4">
                             <div>
-                                <p className="text-3xl font-semibold">
+                                <p className="type-h2">
                                     {repoSummary.totalChunks}
                                 </p>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="type-caption text-muted-foreground">
                                     indexed chunks
                                 </p>
                             </div>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="type-caption text-muted-foreground">
                                 {repoSummary.synced} of {repoSummary.total}{" "}
                                 repositories synced
                             </p>
@@ -305,8 +300,8 @@ export default async function DashboardPage() {
 
                 <Card>
                     <CardHeader>
-                        <div className="flex items-center gap-3">
-                            <span className="flex size-10 items-center justify-center rounded-none border border-border bg-muted text-muted-foreground">
+                        <div className="flex items-center gap-4">
+                            <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
                                 <Clock className="size-5" />
                             </span>
                             <div>
@@ -338,9 +333,9 @@ export default async function DashboardPage() {
                                 {activityItems.map((item) => (
                                     <li
                                         key={item.id}
-                                        className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
+                                        className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                                     >
-                                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-none border border-border bg-muted text-muted-foreground">
+                                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-muted-foreground">
                                             {item.kind === "review" ? (
                                                 <GitPullRequest className="size-4" />
                                             ) : (
@@ -351,7 +346,7 @@ export default async function DashboardPage() {
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <Link
                                                     href={item.href}
-                                                    className="truncate text-sm font-medium hover:underline"
+                                                    className="truncate type-body font-medium hover:underline"
                                                 >
                                                     {item.title}
                                                 </Link>
@@ -364,13 +359,13 @@ export default async function DashboardPage() {
                                                     {item.statusLabel}
                                                 </span>
                                             </div>
-                                            <p className="truncate text-xs text-muted-foreground">
+                                            <p className="truncate type-caption text-muted-foreground">
                                                 {item.description}
                                             </p>
                                         </div>
                                         <time
                                             dateTime={item.timestamp}
-                                            className="shrink-0 text-xs text-muted-foreground"
+                                            className="shrink-0 type-caption text-muted-foreground"
                                         >
                                             {formatDistanceToNow(
                                                 new Date(item.timestamp),

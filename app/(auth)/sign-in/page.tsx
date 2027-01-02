@@ -55,7 +55,7 @@ const SignInPage = async ({ searchParams }: SignInPageProps) => {
       </div>
 
       {/* Feature highlights */}
-      <div className="flex items-center justify-center gap-3 text-[11px] text-muted-foreground/75">
+      <div className="flex items-center justify-center gap-3 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1">
           <CheckCircle2 className="h-3 w-3 text-primary" /> Automated reviews
         </span>

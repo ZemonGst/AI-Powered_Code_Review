@@ -35,7 +35,7 @@ type GithubConnectCardProps = {
 
 function ConnectedDetails({ accountLogin }: { accountLogin: string | null }) {
     return (
-        <p className="text-xs text-muted-foreground">
+        <p className="type-caption text-muted-foreground">
             Installed for{" "}
             <span className="font-medium text-green-700 dark:text-green-400">
                 @{accountLogin}
@@ -48,7 +48,7 @@ function ConnectedDetails({ accountLogin }: { accountLogin: string | null }) {
 
 function DisconnectedDetails() {
     return (
-        <ul className="list-inside list-disc space-y-1 text-xs text-muted-foreground">
+        <ul className="list-inside list-disc space-y-2 type-caption text-muted-foreground">
             <li>Access public and private repositories you select</li>
             <li>Receive webhooks for pull request events</li>
             <li>Post AI-generated review comments on PRs</li>
@@ -73,7 +73,7 @@ function ConnectedActions() {
 
 function DisconnectedActions({ installUrl }: { installUrl: string }) {
     return (
-        <Button asChild className={statusButtonClass.success}>
+        <Button asChild>
             <a href={installUrl}>
                 <GithubLogo />
                 Install GitHub App
@@ -141,10 +141,10 @@ export function GithubConnectCard({
             <Card className={cn("max-w-2xl transition-colors", cardBorderClass)}>
                 <CardHeader>
                     <div className="flex items-start justify-between gap-4">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4">
                             <span
                                 className={cn(
-                                    "flex size-10 items-center justify-center rounded-none border",
+                                    "flex size-12 items-center justify-center rounded-xl border",
                                     iconWrapperClass
                                 )}
                             >

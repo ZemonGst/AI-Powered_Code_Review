@@ -116,13 +116,13 @@ export function PullRequestsList({ result }: PullRequestsListProps) {
     return (
         <div className="flex flex-1 flex-col gap-4 p-6">
             <div className="flex items-center justify-between gap-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="type-caption text-muted-foreground">
                     {result.totalCount} pull request
                     {result.totalCount === 1 ? "" : "s"}
                 </p>
             </div>
 
-            <div className="rounded-none border border-border">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -145,8 +145,8 @@ export function PullRequestsList({ result }: PullRequestsListProps) {
                 </Table>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-muted-foreground">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="type-caption text-muted-foreground">
                     Showing {start}–{end} of {result.totalCount}
                 </p>
                 <Pagination className="mx-0 w-auto justify-start sm:justify-end">
@@ -159,7 +159,7 @@ export function PullRequestsList({ result }: PullRequestsListProps) {
                             </PaginationItem>
                         ) : null}
                         <PaginationItem>
-                            <span className="px-3 text-xs text-muted-foreground">
+                            <span className="px-4 type-caption text-muted-foreground">
                                 Page {result.page} of {totalPages}
                             </span>
                         </PaginationItem>

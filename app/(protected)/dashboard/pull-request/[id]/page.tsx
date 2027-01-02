@@ -61,12 +61,12 @@ function ReviewNotice({
 
     return (
         <div
-            className={`flex items-start gap-3 rounded-lg border px-4 py-3 ${toneClass}`}
+            className={`flex items-start gap-4 rounded-xl border px-4 py-4 ${toneClass}`}
         >
             <span className="mt-0.5 shrink-0 [&_svg]:size-5">{icon}</span>
             <div className="min-w-0 space-y-1">
-                <p className="font-medium text-foreground">{title}</p>
-                <p className="text-sm text-muted-foreground">{description}</p>
+                <p className="type-body font-medium text-foreground">{title}</p>
+                <p className="type-caption text-muted-foreground">{description}</p>
             </div>
         </div>
     );
@@ -224,7 +224,7 @@ export default async function PullRequestDetailPage({
                     <CardHeader>
                         <div className="flex flex-wrap items-start justify-between gap-4">
                             <div className="min-w-0 space-y-1">
-                                <CardTitle className="text-lg">
+                                <CardTitle>
                                     {pullRequest.title}
                                 </CardTitle>
                                 <CardDescription>
@@ -246,11 +246,11 @@ export default async function PullRequestDetailPage({
                         <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {metadata.map((item) => (
                                 <div key={item.label} className="space-y-1">
-                                    <dt className="text-xs text-muted-foreground">
+                                    <dt className="type-caption text-muted-foreground">
                                         {item.label}
                                     </dt>
                                     <dd
-                                        className={`truncate text-sm font-medium ${
+                                        className={`truncate type-body font-medium ${
                                             item.mono ? "font-mono" : ""
                                         }`}
                                         title={item.title ?? item.value}

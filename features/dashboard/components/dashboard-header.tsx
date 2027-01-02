@@ -24,14 +24,16 @@ type DashboardHeaderProps = {
  */
 export function DashboardHeader({ title, description }: DashboardHeaderProps) {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4">
+    <header className="sticky top-0 z-30 flex min-h-16 shrink-0 items-center gap-2 border-b border-border bg-background/85 px-4 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/75 md:px-6">
       {/* Opens/closes the sidebar on smaller screens or icon-collapsed mode */}
-      <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="mr-2 h-4" />
-      <div className="flex min-w-0 flex-col">
-        <h1 className="truncate text-sm font-medium">{title}</h1>
+      <SidebarTrigger className="-ml-1 size-10" />
+      <Separator orientation="vertical" className="mr-2 h-8" />
+      <div className="flex min-w-0 flex-col gap-1">
+        <h1 className="type-h2 truncate">{title}</h1>
         {description ? (
-          <p className="truncate text-xs text-muted-foreground">{description}</p>
+          <p className="type-caption truncate text-muted-foreground">
+            {description}
+          </p>
         ) : null}
       </div>
     </header>

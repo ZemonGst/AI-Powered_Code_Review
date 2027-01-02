@@ -101,9 +101,11 @@ function ProfileTab({ profile }: { profile: SettingsProfile }) {
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-medium">{displayName}</p>
-            <p className="text-xs text-muted-foreground">{profile.email}</p>
-            <p className="text-xs text-muted-foreground">Member since {memberSince}</p>
+            <p className="type-body font-medium">{displayName}</p>
+            <p className="type-caption text-muted-foreground">{profile.email}</p>
+            <p className="type-caption text-muted-foreground">
+              Member since {memberSince}
+            </p>
           </div>
         </div>
         <Separator />
@@ -124,7 +126,7 @@ function ProfileTab({ profile }: { profile: SettingsProfile }) {
         </div>
       </CardContent>
       <CardFooter>
-        <p className="text-xs text-muted-foreground">
+        <p className="type-caption text-muted-foreground">
           Profile details are managed by GitHub. Update them in your GitHub
           account settings.
         </p>
@@ -195,30 +197,32 @@ function SubscriptionTab({
       <CardContent className="space-y-4">
         <div
           className={cn(
-            "flex flex-wrap items-center justify-between gap-4 rounded-none border p-4",
+            "flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4",
             isActive
               ? "border-green-500/30 bg-green-500/5"
               : "border-border bg-muted/30"
           )}
         >
           <div>
-            <p className={cn("font-medium", planTextClass)}>
+            <p className={cn("type-body font-medium", planTextClass)}>
               {planDetails.label} plan
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="type-caption text-muted-foreground">
               Status:{" "}
               <span className={statusTextClass}>{statusLabel}</span>
             </p>
             {renewalDate ? (
-              <p className="text-xs text-muted-foreground">
+              <p className="type-caption text-muted-foreground">
                 Renews {renewalDate}
               </p>
             ) : null}
           </div>
           <span className={statusBadge(badgeTone)}>{planDetails.label}</span>
         </div>
-        <p className="text-xs text-muted-foreground">{getUsageText(usage)}</p>
-        <ul className="space-y-2 text-xs text-muted-foreground">
+        <p className="type-caption text-muted-foreground">
+          {getUsageText(usage)}
+        </p>
+        <ul className="space-y-2 type-caption text-muted-foreground">
           {planDetails.features.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}

@@ -34,7 +34,7 @@ export function DashboardSidebar({ user, plan = "Pro" }: DashboardSidebarProps) 
               asChild
             >
               <Link href={DASHBOARD_ROUTES.overview}>
-                <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-none bg-sidebar">
+                <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-sidebar">
                   <Image
                     src="/logo2.svg"
                     alt=""
@@ -44,7 +44,9 @@ export function DashboardSidebar({ user, plan = "Pro" }: DashboardSidebarProps) 
                   />
                 </span>
                 <span className="grid flex-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
-                  <span className="truncate font-medium">CodeAuditor-AI</span>
+                  <span className="truncate font-heading type-h3">
+                    CodeAuditor-AI
+                  </span>
                 </span>
               </Link>
             </SidebarMenuButton>

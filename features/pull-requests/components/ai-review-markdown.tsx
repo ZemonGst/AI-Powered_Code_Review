@@ -14,7 +14,7 @@ type AiReviewMarkdownProps = {
 export function AiReviewMarkdown({ reviewComment }: AiReviewMarkdownProps) {
     if (!reviewComment.trim()) {
         return (
-            <p className="text-sm text-muted-foreground">
+            <p className="type-body text-muted-foreground">
                 No review comment content was saved for this pull request.
             </p>
         );
@@ -23,7 +23,7 @@ export function AiReviewMarkdown({ reviewComment }: AiReviewMarkdownProps) {
     return (
         <Streamdown
             mode="static"
-            className="text-sm leading-relaxed text-foreground [&_details]:my-3 [&_details]:rounded-lg [&_details]:border [&_details]:border-border [&_details]:bg-muted/30 [&_details]:px-3 [&_details]:py-2 [&_summary]:cursor-pointer [&_summary]:text-sm [&_summary]:font-medium [&_summary]:text-foreground [&_summary]:marker:text-muted-foreground"
+            className="type-body text-foreground [&_details]:my-4 [&_details]:rounded-xl [&_details]:border [&_details]:border-border [&_details]:bg-muted/30 [&_details]:px-4 [&_details]:py-2 [&_summary]:cursor-pointer [&_summary]:type-caption [&_summary]:font-medium [&_summary]:text-foreground [&_summary]:marker:text-muted-foreground"
         >
             {reviewComment}
         </Streamdown>
